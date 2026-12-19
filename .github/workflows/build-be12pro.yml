@@ -9,7 +9,9 @@ on:
         default: '25.12-dev-wifi7'
 
 env:
-  REPO_URL: https://github.com
+  GITHUB_HOST: github.com
+  REPO_OWNER: chasey-dev
+  REPO_NAME: immortalwrt-mt798x-rebase
   REPO_BRANCH: ${{ github.event.inputs.branch || '25.12-dev-wifi7' }}
   CONFIG_FILE: configs/be12pro.config
   DIY_P2_SH: scripts/diy-part2.sh
@@ -45,7 +47,7 @@ jobs:
 
       - name: Clone source code
         run: |
-          git clone --depth=1 -b $REPO_BRANCH $REPO_URL openwrt
+          git clone --depth=1 -b $REPO_BRANCH https://${GITHUB_HOST}/${REPO_OWNER}/${REPO_NAME}.git openwrt
 
       - name: Update and install feeds
         working-directory: ./openwrt
